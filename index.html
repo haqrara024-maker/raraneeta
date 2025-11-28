@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gizi Sehat - Website Nutrisi Anda</title>
+    
+    <style>
+        /* ==================================== */
+        /* CSS (Gaya Tampilan) */
+        /* ==================================== */
+        
+        /* Reset CSS Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #FFE4E1; /* Warna Pink Muda (Misty Rose) */
+            color: #333;
+        }
+        
+        /* Header dan Navigasi */
+        header {
+            background-color: #38761d;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #c9e265;
+        }
+
+        /* Main Content */
+        main {
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #c9e265;
+            padding: 3rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #38761d;
+        }
+
+        /* Kalkulator Section */
+        .kalkulator-section, .data-gizi-section, .artikel-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .kalkulator-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .kalkulator-form {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .kalkulator-form label, 
+        .kalkulator-form input,
+        .kalkulator-form button,
+        .kalkulator-form select {
+            display: block;
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        .kalkulator-form h3 {
+            margin-top: 0;
+            color: #38761d;
+            margin-bottom: 1rem;
+        }
+
+        .kalkulator-form input,
+        .kalkulator-form select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .kalkulator-form button {
+            background-color: #38761d;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .kalkulator-form button:hover {
+            background-color: #4f9a2b;
+        }
+
+        /* Artikel Section */
+        .artikel-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .artikel-list article {
+            background-color: #f8f8f8;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .artikel-list h3 {
+            color: #38761d;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Data Gizi Table Styles */
+        .data-gizi-section {
+            overflow-x: auto;
+        }
+
+        #tabel-gizi {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        #tabel-gizi thead th {
+            background-color: #38761d;
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            border: 1px solid #38761d;
+        }
+
+        #tabel-gizi tbody td {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        #tabel-gizi tbody tr:nth-child(even) {
+            background-color: #f2f7ed;
+        }
+
+        .catatan {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1rem;
+            background-color: #333;
+            color: white;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌱 Gizi Sehat</h1>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#kalkulator">Kalkulator</a>
+            <a href="#data-gizi">Data Gizi</a>
+            <a href="#artikel">Artikel</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="beranda" class="hero">
+            <h2>Temukan Jalan Hidup Sehat Anda</h2>
+            <p>Informasi gizi, resep sehat, dan alat bantu untuk mencapai tujuan kesehatan Anda.</p>
+        </section>
+
+        <section id="kalkulator" class="kalkulator-section">
+            <h2>🧮 Alat Bantu Perhitungan Gizi</h2>
+            <div class="kalkulator-container">
+                
+                <div class="kalkulator-form">
+                    <h3>⚖️ Kalkulator BMI</h3>
+                    <label for="berat">Berat Badan (kg):</label>
+                    <input type="number" id="berat" placeholder="Contoh: 70" min="1">
+                    
+                    <label for="tinggi">Tinggi Badan (cm):</label>
+                    <input type="number" id="tinggi" placeholder="Contoh: 175" min="1">
+                    
+                    <button onclick="hitungBMI()">Hitung BMI</button>
+                    
+                    <p>Hasil BMI Anda: <span id="hasil-bmi"></span></p>
+                    <p id="kategori-bmi"></p>
+                </div>
+
+                <div class="kalkulator-form">
+                    <h3>🔥 Kalkulator Kebutuhan Kalori Harian</h3>
+                    
+                    <label for="kalori-usia">Usia (tahun):</label>
+                    <input type="number" id="kalori-usia" placeholder="Contoh: 30" min="1">
+
+                    <label for="kalori-jenis-kelamin">Jenis Kelamin:</label>
+                    <select id="kalori-jenis-kelamin">
+                        <option value="">Pilih Jenis Kelamin</option>
+                        <option value="pria">Pria</option>
+                        <option value="wanita">Wanita</option>
+                    </select>
+
+                    <label for="kalori-berat">Berat Badan (kg):</label>
+                    <input type="number" id="kalori-berat" placeholder="Contoh: 70" min="1">
+                    
+                    <label for="kalori-tinggi">Tinggi Badan (cm):</label>
+                    <input type="number" id="kalori-tinggi" placeholder="Contoh: 175" min="1">
+
+                    <label for="aktivitas">Tingkat Aktivitas:</label>
+                    <select id="aktivitas">
+                        <option value="1.2">Sangat Sedikit (Jarang/Tidak berolahraga)</option>
+                        <option value="1.375">Ringan (Olahraga ringan 1-3 hari/minggu)</option>
+                        <option value="1.55">Sedang (Olahraga sedang 3-5 hari/minggu)</option>
+                        <option value="1.725">Tinggi (Olahraga berat 6-7 hari/minggu)</option>
+                        <option value="1.9">Sangat Tinggi (Atlet/Pekerjaan fisik berat)</option>
+                    </select>
+                    
+                    <button onclick="hitungKalori()">Hitung Kalori</button>
+                    
+                    <p>Kebutuhan BMR: <span id="hasil-bmr"></span> kkal</p>
+                    <p>Kebutuhan TDEE: <span id="hasil-tdee"></span> kkal</p>
+                </div>
+                
+                <div class="kalkulator-form">
+                    <h3>💧 Kalkulator Kebutuhan Air Harian</h3>
+                    
+                    <label for="air-berat">Berat Badan (kg):</label>
+                    <input type="number" id="air-berat" placeholder="Contoh: 70" min="1">
+                    
+                    <button onclick="hitungAir()">Hitung Air</button>
+                    
+                    <p>Kebutuhan Air Minimum: <span id="hasil-air-liter"></span> Liter</p>
+                    <p>(Setara: <span id="hasil-air-gelas"></span> gelas)*</p>
+                    <p class="catatan">*Diasumsikan 1 gelas = 250ml</p>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="data-gizi" class="data-gizi-section">
+            <h2>🍎 Data Gizi Makanan Populer (per 100g)</h2>
+            <div class="table-container">
+                <table id="tabel-gizi">
+                    <thead>
+                        <tr>
+                            <th>Makanan</th>
+                            <th>Kalori (kkal)</th>
+                            <th>Protein (g)</th>
+                            <th>Lemak (g)</th>
+                            <th>Karbohidrat (g)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+            <p class="catatan">*Data ini adalah estimasi dan dapat bervariasi.</p>
+        </section>
+
+        <section id="artikel" class="artikel-section">
+            <h2>📚 Artikel Terbaru</h2>
+            <div class="artikel-list">
+                
+                <article>
+                    <h3>Manfaat Protein untuk Pertumbuhan Otot</h3>
+                    <p>Protein adalah **fondasi utama** untuk perbaikan jaringan dan pembentukan otot baru. Konsumsi protein yang cukup penting untuk pemulihan dan peningkatan massa otot, terutama setelah latihan berat.</p>
+                    <a href="#">Baca Selengkapnya</a>
+                </article>
+                
+                <article>
+                    <h3>5 Sumber Serat Terbaik untuk Pencernaan Sehat</h3>
+                    <p>Serat membantu melancarkan pencernaan, menjaga kadar gula darah stabil, dan memberikan rasa kenyang lebih lama. Contoh sumber terbaik: gandum utuh, kacang-kacangan, sayuran berdaun hijau, buah beri, dan biji-bijian.</p>
+                    <a href="#">Baca Selengkapnya</a>
+                </article>
+                
+                <article>
+                    <h3>Makronutrien: Mengenal Karbohidrat, Protein, dan Lemak</h3>
+                    <p>Makronutrien adalah zat gizi yang dibutuhkan tubuh dalam jumlah besar. **Karbohidrat** sebagai sumber energi utama, **Protein** untuk membangun, dan **Lemak** untuk hormon dan fungsi sel.</p>
+                    <a href="#">Baca Selengkapnya</a>
+                </article>
+                
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Gizi Sehat. Dibuat dengan HTML, CSS, dan JavaScript.</p>
+    </footer>
+
+    <script>
+        /* ==================================== */
+        /* JAVASCRIPT (Fungsi Interaktif) */
+        /* ==================================== */
+        
+        // Data Gizi Makanan (Contoh Data per 100g)
+        const dataMakanan = [
+            { nama: "Nasi Putih", kalori: 130, protein: 2.7, lemak: 0.3, karbohidrat: 28.2 },
+            { nama: "Ayam Panggang (Dada)", kalori: 165, protein: 31, lemak: 3.6, karbohidrat: 0 },
+            { nama: "Telur Rebus", kalori: 155, protein: 12.6, lemak: 10.6, karbohidrat: 1.1 },
+            { nama: "Tempe Goreng", kalori: 198, protein: 18.2, lemak: 10.4, karbohidrat: 12.7 },
+            { nama: "Brokoli Rebus", kalori: 35, protein: 2.8, lemak: 0.4, karbohidrat: 7.2 },
+            { nama: "Pisang", kalori: 89, protein: 1.1, lemak: 0.3, karbohidrat: 22.8 },
+            { nama: "Ikan Salmon (Panggang)", kalori: 208, protein: 20.4, lemak: 13.4, karbohidrat: 0.0 },
+            { nama: "Ubi Jalar Rebus", kalori: 76, protein: 1.5, lemak: 0.1, karbohidrat: 17.7 },
+            { nama: "Alpukat", kalori: 160, protein: 2.0, lemak: 14.7, karbohidrat: 8.5 },
+            { nama: "Oatmeal", kalori: 68, protein: 2.4, lemak: 1.4, karbohidrat: 12.0 },
+            { nama: "Kacang Hijau (Rebus)", kalori: 105, protein: 7.0, lemak: 0.5, karbohidrat: 19.1 },
+        ];
+
+        // FUNGSI 1: Hitung BMI (Body Mass Index)
+        function hitungBMI() {
+            const beratInput = document.getElementById('berat').value;
+            const tinggiInput = document.getElementById('tinggi').value;
+            const hasilBmiElement = document.getElementById('hasil-bmi');
+            const kategoriBmiElement = document.getElementById('kategori-bmi');
+
+            if (beratInput === "" || tinggiInput === "" || isNaN(beratInput) || isNaN(tinggiInput) || beratInput <= 0 || tinggiInput <= 0) {
+                hasilBmiElement.textContent = "Masukkan nilai yang valid.";
+                kategoriBmiElement.textContent = "";
+                return;
+            }
+
+            const tinggiMeter = tinggiInput / 100;
+            const bmi = beratInput / (tinggiMeter * tinggiMeter);
+            const bmiFormatted = bmi.toFixed(2);
+            
+            hasilBmiElement.textContent = bmiFormatted;
+
+            let kategori = "";
+            let warna = "";
+            
+            if (bmi < 18.5) {
+                kategori = "Kurus (Underweight)";
+                warna = "orange";
+            } else if (bmi >= 18.5 && bmi < 24.9) {
+                kategori = "Normal (Healthy Weight)";
+                warna = "green";
+            } else if (bmi >= 25 && bmi < 29.9) {
+                kategori = "Kelebihan Berat Badan (Overweight)";
+                warna = "darkorange";
+            } else {
+                kategori = "Obesitas (Obesity)";
+                warna = "red";
+            }
+
+            kategoriBmiElement.textContent = "Kategori: " + kategori;
+            kategoriBmiElement.style.color = warna;
+        }
+
+        // FUNGSI 2: Hitung Kalori Harian (BMR dan TDEE)
+        function hitungKalori() {
+            const usia = document.getElementById('kalori-usia').value;
+            const jk = document.getElementById('kalori-jenis-kelamin').value;
+            const berat = document.getElementById('kalori-berat').value;
+            const tinggi = document.getElementById('kalori-tinggi').value;
+            const faktorAktivitas = document.getElementById('aktivitas').value;
+
+            const hasilBmrElement = document.getElementById('hasil-bmr');
+            const hasilTdeeElement = document.getElementById('hasil-tdee');
+
+            // 1. Validasi Input
+            if (!usia || !jk || !berat || !tinggi || !faktorAktivitas || isNaN(usia) || isNaN(berat) || isNaN(tinggi) || usia <= 0 || berat <= 0 || tinggi <= 0) {
+                hasilBmrElement.textContent = "Masukkan semua data yang valid.";
+                hasilTdeeElement.textContent = "-";
+                return;
+            }
+
+            // 2. Hitung BMR (Mifflin-St Jeor)
+            let bmr;
+            if (jk === 'pria') {
+                bmr = (10 * parseFloat(berat)) + (6.25 * parseFloat(tinggi)) - (5 * parseFloat(usia)) + 5;
+            } else { // Wanita
+                bmr = (10 * parseFloat(berat)) + (6.25 * parseFloat(tinggi)) - (5 * parseFloat(usia)) - 161;
+            }
+            
+            // 3. Hitung TDEE
+            const tdee = bmr * parseFloat(faktorAktivitas);
+
+            // 4. Tampilkan Hasil (Ini adalah bagian yang memastikan hasil ditampilkan)
+            hasilBmrElement.textContent = Math.round(bmr).toLocaleString('id-ID');
+            hasilTdeeElement.textContent = Math.round(tdee).toLocaleString('id-ID');
+        }
+        
+        // FUNGSI 3: Hitung Kebutuhan Air Harian
+        function hitungAir() {
+            const beratInput = document.getElementById('air-berat').value;
+            const hasilAirLiter = document.getElementById('hasil-air-liter');
+            const hasilAirGelas = document.getElementById('hasil-air-gelas');
+            
+            if (beratInput === "" || isNaN(beratInput) || beratInput <= 0) {
+                hasilAirLiter.textContent = "Masukkan berat yang valid.";
+                hasilAirGelas.textContent = "-";
+                return;
+            }
+            
+            const berat = parseFloat(beratInput);
+            
+            // Rumus sederhana: 35 ml per kg berat badan.
+            const kebutuhanLiter = (berat * 35) / 1000;
+            
+            // Konversi ke gelas (asumsi 1 gelas = 250 ml atau 0.25 Liter)
+            const kebutuhanGelas = kebutuhanLiter / 0.25;
+            
+            hasilAirLiter.textContent = kebutuhanLiter.toFixed(2).replace('.', ',');
+            hasilAirGelas.textContent = Math.round(kebutuhanGelas);
+        }
+
+        // FUNGSI 4: Tampilkan Data Gizi
+        function tampilkanDataGizi() {
+            const tabelBody = document.querySelector('#tabel-gizi tbody');
+            
+            if (!tabelBody) return;
+
+            tabelBody.innerHTML = '';
+
+            dataMakanan.forEach(makanan => {
+                const row = tabelBody.insertRow();
+                
+                row.insertCell().textContent = makanan.nama;
+                row.insertCell().textContent = makanan.kalori.toFixed(0);
+                row.insertCell().textContent = makanan.protein.toFixed(1);
+                row.insertCell().textContent = makanan.lemak.toFixed(1);
+                row.insertCell().textContent = makanan.karbohidrat.toFixed(1);
+            });
+        }
+
+        // Panggil fungsi tampilkanDataGizi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', tampilkanDataGizi);
+    </script>
+</body>
+</html>
